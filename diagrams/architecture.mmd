@@ -1,0 +1,36 @@
+flowchart TB
+    USER[Administrator browser / AWS Console]
+
+    subgraph A[VPC A — 10.0.0.0/16]
+      IGW[Internet Gateway]
+      subgraph PUB[Public subnet — 10.0.1.0/24]
+        BASTION[Bastion EC2\nPublic IPv4]
+      end
+      subgraph PRIV[Private subnet — 10.0.2.0/24]
+        APP[Private EC2\n10.0.2.100]
+        SSMEP[Interface endpoints\nssm and ssmmessages]
+        S3EP[S3 Gateway endpoint]
+      end
+    end
+
+    SSM[AWS Systems Manager]
+    S3[Amazon S3]
+
+    subgraph B[VPC B — 10.1.0.0/16]
+      subgraph PEERSUB[Private subnet — 10.1.1.0/24]
+        PEER[Peer EC2\n10.1.1.100]
+      end
+    end
+
+    PCX[VPC Peering connection]
+
+    USER -->|EC2 Instance Connect for initial demo| BASTION
+    BASTION -->|SSH TCP 22 — initial demo only| APP
+    USER -->|Start Session| SSM
+    APP <-->|Outbound HTTPS 443 control/data channels| SSMEP
+    SSMEP <--> SSM
+    APP -->|HTTPS 443 via route table| S3EP
+    S3EP <--> S3
+    APP <-->|Private IP traffic| PCX
+    PCX <--> PEER
+    BASTION --- IGW
