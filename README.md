@@ -15,8 +15,6 @@ A hands-on AWS networking lab that builds a segmented VPC, demonstrates Bastion-
 - [Project overview](#project-overview)
 - [Learning objectives](#learning-objectives)
 - [Target architecture](#target-architecture)
-- [AWS console reference screenshots](#aws-console-reference-screenshots)
-- [Your implementation screenshots](#your-implementation-screenshots)
 - [IP addressing plan](#ip-addressing-plan)
 - [Resource inventory](#resource-inventory)
 - [Prerequisites](#prerequisites)
@@ -129,11 +127,6 @@ flowchart TB
 The Bastion and SSH flow is a **temporary learning stage**. In the final design, Session Manager is used for administration and the private instance does not require an inbound SSH rule.
 
 
-## AWS console reference screenshots
-
-The images below are **real AWS Management Console screenshots published in AWS documentation or AWS technical blog posts**. They are included as visual references to help identify the relevant console pages and configuration areas.
-
-> **Important:** These are reference screenshots from AWS-published examples, not screenshots of resources deployed in this repository author's AWS account. Names, IDs, Regions, layouts, and console controls can differ. Use the implementation screenshots in the next section as evidence of your own deployment.
 
 ### VPC Resource Map
 
@@ -141,7 +134,6 @@ The VPC Resource Map provides a visual overview of a VPC, its subnets, route tab
 
 ![AWS VPC Resource Map console example](https://d2908q01vomqb2.cloudfront.net/59129aacfb6cebbe2c52f30ef3424209f7252e82/2023/03/20/2023-vpc-resource-map-header.jpg)
 
-*Reference: AWS VPC Resource Map. See the [official VPC Resource Map documentation](https://docs.aws.amazon.com/vpc/latest/userguide/view-vpc-resource-map.html).*
 
 ### Interface VPC Endpoint creation
 
@@ -149,7 +141,6 @@ This screenshot shows the AWS VPC Endpoint creation wizard and the endpoint serv
 
 ![AWS VPC endpoint creation wizard](https://d2908q01vomqb2.cloudfront.net/5b384ce32d8cdef02bc3a139d4cac0a22bb029e8/2024/09/18/Screenshot-1.png)
 
-*Reference: AWS Networking & Content Delivery Blog, [Migrate your workloads to use VPC endpoints with minimum downtime](https://aws.amazon.com/blogs/networking-and-content-delivery/migrate-your-workloads-to-use-vpc-endpoints-with-minimum-downtime/), 23 September 2024. The screenshot is an example of the endpoint wizard; service selection in your lab will differ.*
 
 ### Systems Manager Session Manager
 
@@ -157,57 +148,12 @@ The following AWS console example shows the **Start a session** page and a manag
 
 ![AWS Systems Manager Session Manager Start a session console example](https://d2908q01vomqb2.cloudfront.net/972a67c48192728a34979d9a35164c1295401b71/2020/12/31/alice_start-session-1024x469.png)
 
-*Reference: AWS Cloud Operations Blog, [Configuring AWS Systems Manager Session Manager run as support for federated users using session tags](https://aws.amazon.com/blogs/mt/configuring-aws-systems-manager-session-manager-support-federated-users-using-session-tags/), 7 January 2021. The console layout may have changed since publication.*
 
 ### S3 Gateway Endpoint route-table association
 
 This AWS documentation screenshot illustrates selecting the S3 Gateway Endpoint and associating it with route tables. In this lab, associate the endpoint with `SAA-Demo-Private-RT`.
 
 ![AWS S3 Gateway Endpoint route table selection](https://docs.aws.amazon.com/images/AmazonRDS/latest/UserGuide/images/vpc-endpoint-route-table-selected.png)
-
-*Reference: AWS documentation image from [Troubleshooting for Amazon RDS for Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-troubleshooting.html). AWS documentation is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
-
-
-## Your implementation screenshots
-
-To make this repository a credible project portfolio, add screenshots captured from **your own AWS account after completing each phase**. Reference images above explain what a console page looks like; your own screenshots demonstrate that you built and tested this architecture.
-
-Save your images in `screenshots/your-lab/` using the suggested filenames below. Add them to GitHub and embed them beside the relevant implementation section when ready.
-
-| Suggested filename | Capture from your AWS account | What it demonstrates |
-|---|---|---|
-| `01-vpc-resource-map.png` | VPC → Your VPCs → select `SAA-Demo-VPC` → Resource map | VPC, subnets, route tables, and network connections |
-| `02-subnets.png` | VPC → Subnets | Public and private subnet CIDRs and Availability Zone |
-| `03-route-tables.png` | VPC → Route tables → Routes | Public default route and private route-table entries |
-| `04-bastion-and-private-sg.png` | EC2 → Security Groups | Bastion-to-private SSH rule during the temporary SSH phase |
-| `05-private-nacl.png` | VPC → Network ACLs → select custom NACL → Inbound/Outbound rules | SSH ingress, ephemeral-port egress, and rule numbering |
-| `06-session-manager.png` | Systems Manager → Session Manager → Start session | Private EC2 listed as a managed node and successful session |
-| `07-interface-endpoints.png` | VPC → Endpoints | `ssm` and `ssmmessages` endpoints in Available state |
-| `08-s3-gateway-endpoint.png` | VPC → Endpoints and private route table | S3 Gateway Endpoint association and managed prefix-list route |
-| `09-vpc-peering.png` | VPC → Peering connections and both route tables | Active peering connection and routes in both directions |
-| `10-connectivity-tests.png` | Session Manager terminal | Successful `aws s3 ls` and `ping` tests, plus failed public `curl` test |
-
-### Screenshot hygiene
-
-Before publishing screenshots:
-
-- Crop out account IDs, personal email addresses, public IP addresses, resource IDs you do not want public, and unrelated browser tabs.
-- Never include access keys, secret keys, passwords, private keys, session tokens, or credential/configuration pages.
-- Do not upload `.pem` files, terminal history containing secrets, or unredacted command output that contains sensitive data.
-- Use a descriptive filename and add one or two sentences explaining what the screenshot proves.
-- Avoid screenshots that only show a button click. Prefer a completed resource in `Available` / `Active` state or a successful validation result.
-
-Example Markdown for adding one of your screenshots:
-
-```markdown
-### Session Manager validation
-
-The private EC2 instance is available as a Systems Manager managed node. A browser-based shell session was started without opening inbound SSH on the instance.
-
-![My Session Manager test](../screenshots/your-lab/06-session-manager.png)
-```
-
-The folder `screenshots/your-lab/` contains a README placeholder until you add your own captures. Do not describe a stage as completed until you have validated it in your AWS account.
 
 ---
 
@@ -1099,7 +1045,7 @@ Official AWS documentation used to verify the service behavior and implementatio
 
 ---
 
-## Author's implementation notes
+## Implementation notes
 
 - The CIDR ranges and resource names in this repository form a consistent example topology. Adjust them if they overlap with networks in your AWS account.
 - The project is documented as a manual AWS Console lab. The repository does not claim that resources are deployed automatically.
