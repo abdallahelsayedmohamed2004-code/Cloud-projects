@@ -83,16 +83,3 @@ Use this checklist while implementing the project. Complete each phase before mo
 - [ ] Unused resources are deleted and billing has been checked.
 
 
-## Screenshot evidence for GitHub
-
-- [ ] Capture the VPC Resource Map.
-- [ ] Capture the public and private subnet list.
-- [ ] Capture the public and private route tables.
-- [ ] Capture the temporary Bastion and private Security Group rules.
-- [ ] Capture the custom Network ACL inbound and outbound rules.
-- [ ] Capture a successful Session Manager session.
-- [ ] Capture the `ssm` and `ssmmessages` Interface Endpoints in Available state.
-- [ ] Capture the S3 Gateway Endpoint and its private route-table entry.
-- [ ] Capture the Active VPC Peering connection and routes on both VPCs.
-- [ ] Capture successful S3 and Ping tests and the expected public Internet failure.
-- [ ] Redact secrets and identifiers before committing screenshots.
